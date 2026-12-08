@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="중동 난민 지원과 전후 복구 사례로 PDM 실무를 반복 연습하는 KOICA 사업관리 준비 워크스페이스" />
+  <title>KOICA PDM 실무 연습장</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="PDM Lab 홈">
+        <span class="brand-mark">P</span>
+        <span><b>PDM LAB</b><small>KOICA 사업관리 준비</small></span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span>대시보드</button>
+        <button class="nav-item" data-view="practice"><span>✎</span>이번 주 연습</button>
+        <button class="nav-item" data-view="library"><span>▦</span>사례 보관함</button>
+        <button class="nav-item" data-view="review"><span>↻</span>복습 큐 <i id="review-count">0</i></button>
+        <button class="nav-item" data-view="records"><span>✓</span>연습 기록</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="eyebrow">PDM 원칙 01</span>
+        <p>근거가 없는 일정과 수치는 채우지 않습니다.</p>
+        <span class="unknown-chip">미확인</span>
+      </div>
+      <button id="add-case-side" class="btn primary full">＋ 새 사례 추가</button>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="page-kicker">WEEKLY PRACTICE</p>
+          <h1 id="page-title">실무 감각을 쌓는 한 주</h1>
+        </div>
+        <div class="top-actions">
+          <span class="save-state" id="save-state"><i></i> 자동 저장됨</span>
+          <button class="icon-btn" id="export-btn" title="데이터 내보내기" aria-label="데이터 내보내기">⇩</button>
+          <label class="icon-btn" title="데이터 불러오기" aria-label="데이터 불러오기">⇧<input id="import-input" type="file" accept="application/json" hidden></label>
+        </div>
+      </header>
+
+      <section id="dashboard" class="view active"></section>
+      <section id="practice" class="view"></section>
+      <section id="library" class="view"></section>
+      <section id="review" class="view"></section>
+      <section id="records" class="view"></section>
+    </main>
+  </div>
+
+  <dialog id="case-dialog">
+    <form method="dialog" id="case-form" class="dialog-card">
+      <div class="dialog-head">
+        <div><p class="eyebrow">CASE BUILDER</p><h2>새 연습 사례 추가</h2></div>
+        <button value="cancel" class="icon-btn" aria-label="닫기">×</button>
+      </div>
+      <p class="form-help">확인되지 않은 항목은 비워 두세요. 저장할 때 자동으로 ‘미확인’ 처리됩니다.</p>
+      <div class="form-grid">
+        <label class="span-2">사례 제목<input name="title" required placeholder="예: 북부 이라크 귀환 지역 보건소 기능 회복"></label>
+        <label>연습 영역<select name="skill"><option>문제 분석</option><option>사업 목표 설정</option><option>성과지표 작성</option><option>가정 및 위험요인 검토</option></select></label>
+        <label>사업 단계<select name="stage"><option>사업 발굴</option><option>사업 기획</option><option>예비조사</option><option>집행 준비</option><option>모니터링</option><option>종료평가</option></select></label>
+        <label>대상 지역<input name="region" placeholder="미정이면 비워 두기"></label>
+        <label>배경 유형<select name="theme"><option>난민 지원</option><option>전후 복구</option><option>강제이주·지역사회 통합</option><option>인도적 지원-개발-평화 연계</option></select></label>
+        <label class="span-2">사례 개요<textarea name="brief" required rows="4" placeholder="현장의 상황과 해결해야 할 핵심 문제를 적어 주세요."></textarea></label>
+        <label class="span-2">주요 이해관계자<textarea name="stakeholders" rows="2" placeholder="쉼표로 구분"></textarea></label>
+        <label class="span-2">확인된 정보<textarea name="confirmed" rows="3" placeholder="한 줄에 한 항목"></textarea></label>
+        <label class="span-2">확인이 필요한 정보·미확인 사항<textarea name="unknowns" rows="3" placeholder="한 줄에 한 항목"></textarea></label>
+        <label class="span-2">이번 과제<textarea name="task" required rows="3" placeholder="학습자가 작성해야 할 결과물을 구체적으로 제시"></textarea></label>
+        <label class="span-2">모범 답안<textarea name="answer" rows="4" placeholder="추후 입력해도 됩니다."></textarea></label>
+        <label class="span-2">실무 유의점<textarea name="tips" rows="3" placeholder="한 줄에 한 항목"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button value="cancel" class="btn ghost">취소</button><button type="submit" value="default" class="btn primary">사례 저장</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
